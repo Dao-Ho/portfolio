@@ -43,7 +43,7 @@ interface Palette {
 }
 
 const DARK: Palette = {
-    bg: [26, 25, 33],
+    bg: [26, 25, 23],
     white: [236, 228, 218],
     red: [232, 96, 56],
     black: [92, 90, 108],
