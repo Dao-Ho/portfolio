@@ -1,4 +1,5 @@
 let finish: (() => void) | null = null;
+let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
 
 /**
  * Navigates inside a view transition. `direction` is set on <html> as `data-transition` while it plays, so the CSS can
@@ -18,10 +19,11 @@ export function pushWithTransition(
     const transition = document.startViewTransition(
         () =>
             new Promise<void>((resolve) => {
+                finishTransition();
                 finish = resolve;
                 router.push(href);
                 // The old page stays frozen until this resolves, so don't wait forever on a slow load.
-                setTimeout(resolve, 1500);
+                fallbackTimer = setTimeout(finishTransition, 1500);
             })
     );
     transition.finished.finally(() => delete root.dataset.transition);
@@ -32,6 +34,10 @@ export const isTransitioning = () => finish !== null;
 
 /** Called by the destination page once it has rendered, which lets the transition play. */
 export function finishTransition() {
+    if (fallbackTimer !== null) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+    }
     finish?.();
     finish = null;
 }
