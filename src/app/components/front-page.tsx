@@ -101,8 +101,7 @@ const desktopPage = ({ stats }: { stats: PondStats }) => {
                     and a few <Cited source="startups">early-stage startups</Cited>.
                 </p>
                 <p>
-                    Currently, building @ <Cited source="generate">Generate</Cited>, researching @{" "}
-                    <Cited source="parcs">PARCS Lab</Cited>.
+                    Currently, building @ <Cited source="generate">Generate</Cited>.
                 </p>
                 <Socials className="mt-[1.5vh]" />
             </motion.div>
@@ -150,8 +149,7 @@ const mobilePage = () => {
                     <MobileLink source="agency">Agency</MobileLink>, and a few early-stage startups.
                 </p>
                 <p>
-                    Currently, building @ <MobileLink source="generate">Generate</MobileLink>, researching @{" "}
-                    <MobileLink source="parcs">PARCS Lab</MobileLink>.
+                    Currently, building @ <MobileLink source="generate">Generate</MobileLink>.
                 </p>
                 <Socials className="mt-2" />
             </motion.div>

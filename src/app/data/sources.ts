@@ -34,16 +34,6 @@ export const SOURCES: Record<string, Source> = {
         summary: "Student development studio.",
         href: "https://generatenu.com/",
     },
-    parcs: {
-        key: "parcs",
-        name: "PARCS Lab",
-        icon: "/logos/parcs.png",
-        iconScale: 1.16,
-        role: "Research Assistant",
-        dates: "Sept 2026–Present",
-        summary: "LLM research.",
-        href: "https://parcslab.fyi/",
-    },
     google: {
         key: "google",
         name: "Google",
