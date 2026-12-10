@@ -14,7 +14,7 @@ const inter = Inter({
 const fontPlayfairDisplay = Playfair_Display({
     subsets: ["latin"],
     variable: "--font-playfair-display",
-    weight: "400",
+    weight: "700",
 });
 
 const fontGeistSans = localFont({

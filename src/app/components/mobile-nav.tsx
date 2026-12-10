@@ -32,21 +32,25 @@ export default function MobileNav() {
     return (
         <>
             {/* Single persistent pill — always on top */}
-            <div className="fixed top-[3vw] left-[3vw] right-[3vw] z-50 lg:hidden">
+            <div className="fixed top-[clamp(12px,3vw,20px)] left-[clamp(12px,3vw,24px)] right-[clamp(12px,3vw,24px)] z-50 lg:hidden">
                 <button
+                    type="button"
                     onClick={() => setOpen((v) => !v)}
-                    className="w-full flex items-center justify-between px-[5vw] py-[3.5vw] rounded-full cursor-pointer"
+                    className="w-full flex items-center justify-between px-[clamp(18px,5vw,28px)] py-[clamp(12px,3.5vw,16px)] rounded-full cursor-pointer"
                     style={{ background: pillBg, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
                 >
-                    <span className="font-inter font-normal text-20 tracking-normal" style={{ color: fg }}>
+                    <span className="font-inter font-normal text-[20px] tracking-normal" style={{ color: fg }}>
                         Dao Ho
                     </span>
-                    <div className="relative" style={{ width: "5vw", height: "5vw" }}>
+                    <div
+                        className="relative"
+                        style={{ width: "clamp(18px, 5vw, 24px)", height: "clamp(18px, 5vw, 24px)" }}
+                    >
                         <AnimatePresence mode="wait">
                             {open ? (
                                 <motion.div
                                     key="close"
-                                    className="absolute inset-0"
+                                    className="absolute inset-0 flex items-center justify-center"
                                     initial={{ opacity: 0, rotate: 45 }}
                                     animate={{ opacity: 1, rotate: 0 }}
                                     exit={{ opacity: 0, rotate: 45 }}
@@ -57,7 +61,7 @@ export default function MobileNav() {
                             ) : (
                                 <motion.div
                                     key="grid"
-                                    className="absolute inset-0"
+                                    className="absolute inset-0 flex items-center justify-center"
                                     initial={{ opacity: 0, rotate: -45 }}
                                     animate={{ opacity: 1, rotate: 0 }}
                                     exit={{ opacity: 0, rotate: -45 }}
@@ -93,7 +97,7 @@ export default function MobileNav() {
                                     <Link
                                         href={link.href}
                                         onClick={() => setOpen(false)}
-                                        className="font-playfairDisplay font-bold text-[14vw] leading-[17vw] block text-center"
+                                        className="font-playfairDisplay font-bold text-[clamp(3rem,13vw,4.75rem)] leading-[1.22] block text-center"
                                         style={{ color: fg }}
                                     >
                                         {link.label}
@@ -102,31 +106,32 @@ export default function MobileNav() {
                             ))}
                         </div>
 
-                        <div className="flex-shrink-0 flex justify-center items-center gap-[8vw] pb-[10vh]">
+                        <div className="flex-shrink-0 flex justify-center items-center gap-[clamp(24px,8vw,48px)] pb-[10vh]">
                             {secondaryLinks.map((link) => (
                                 <a
                                     key={link.href}
                                     href={link.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="font-inter text-[3.5vw] tracking-wide flex items-center gap-[1.5vw]"
+                                    className="font-inter text-[clamp(14px,3.5vw,16px)] tracking-wide flex items-center gap-[clamp(6px,1.5vw,8px)]"
                                     style={{ color: fgDim }}
                                 >
                                     {link.label}
                                     {link.label === "GitHub" ? (
-                                        <Github size="3vw" strokeWidth={1.5} />
+                                        <Github className="size-[clamp(13px,3vw,16px)]" strokeWidth={1.5} />
                                     ) : (
-                                        <ExternalLink size="3vw" strokeWidth={1.5} />
+                                        <ExternalLink className="size-[clamp(13px,3vw,16px)]" strokeWidth={1.5} />
                                     )}
                                 </a>
                             ))}
                             <button
+                                type="button"
                                 onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
                                 aria-label="Toggle theme"
                                 className="cursor-pointer"
                                 style={{ color: fgDim }}
                             >
-                                <ThemeIcon size="4.5vw" />
+                                <ThemeIcon size={18} />
                             </button>
                         </div>
                     </motion.div>
@@ -138,7 +143,11 @@ export default function MobileNav() {
 
 function GridIcon({ color }: { color: string }) {
     return (
-        <svg style={{ width: "4vw", height: "4vw" }} viewBox="0 0 16 16" fill={color}>
+        <svg
+            style={{ width: "clamp(16px, 4vw, 20px)", height: "clamp(16px, 4vw, 20px)" }}
+            viewBox="0 0 16 16"
+            fill={color}
+        >
             <circle cx="4" cy="4" r="1.5" />
             <circle cx="12" cy="4" r="1.5" />
             <circle cx="4" cy="12" r="1.5" />
@@ -150,7 +159,7 @@ function GridIcon({ color }: { color: string }) {
 function CloseIcon({ color }: { color: string }) {
     return (
         <svg
-            style={{ width: "4vw", height: "4vw" }}
+            style={{ width: "clamp(16px, 4vw, 20px)", height: "clamp(16px, 4vw, 20px)" }}
             viewBox="0 0 16 16"
             fill="none"
             stroke={color}
