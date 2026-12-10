@@ -41,7 +41,7 @@ export const SOURCES: Record<string, Source> = {
         iconScale: 1.16,
         role: "Software Engineer Intern",
         dates: "May–Aug 2026",
-        summary: "Citation and evaluation infrastructure for Gemini.",
+        summary: "Gemini Grounding, Post-Processing, and Evals",
         href: "https://gemini.google.com/",
     },
     googleIncoming: {
@@ -69,7 +69,7 @@ export const SOURCES: Record<string, Source> = {
         icon: "/logos/designai.png",
         role: "Software Engineer Intern",
         dates: "Sept 2024–Jan 2025",
-        summary: "An image platform interior designers search, organize, and work out of.",
+        summary: "Visual Assets Retrieval",
         href: "https://www.designai.co/",
     },
     paynalli: {
@@ -78,7 +78,7 @@ export const SOURCES: Record<string, Source> = {
         icon: "/logos/paynalli.png",
         role: "Software Engineer Intern",
         dates: "July–Sept 2024",
-        summary: "RAG search over embeddings and vector stores for recruiter–candidate matching.",
+        summary: "AI Talent Matching",
         href: "https://paynalli.com/",
     },
     startups: {
