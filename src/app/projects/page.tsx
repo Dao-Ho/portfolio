@@ -8,7 +8,7 @@ import { finishTransition, isTransitioning, pushWithTransition } from "../../lib
 import MobileNav from "../components/mobile-nav";
 import TopNav from "../components/top-nav";
 import Container from "../components/container";
-import { isExternal, LAST_PROJECT_KEY, projectHref, projects, projectsByDate, type Project } from "../data/projects";
+import { isExternal, LAST_PROJECT_KEY, projectHref, projectsByDate, type Project } from "../data/projects";
 
 const GLIDE = 0.18; // share of the remaining distance the strip covers each frame when scrolled with a wheel
 const DESKTOP_QUERY = "(min-width: 1024px)"; // Tailwind's `lg`, where the strip replaces the mobile list
@@ -33,7 +33,7 @@ export default function ProjectsRoute() {
     }, []);
 
     return (
-        <div className="h-screen w-full overflow-hidden bg-background text-foreground">
+        <div className="h-[100dvh] w-full overflow-hidden bg-background text-foreground">
             <MobileLayout />
             <TopNav />
             <DesktopStrip />
@@ -258,47 +258,57 @@ function MobileLayout() {
         <div className="w-full h-full overflow-y-auto bg-background lg:hidden">
             <MobileNav />
             <Container as="main" className="flex flex-col pt-[20vw] pb-[12vh]">
-                {projects.map((project, i) => (
-                    <article key={project.index} className="flex flex-col pb-[16vw]">
-                        {/* Image */}
-                        <div className="relative w-full rounded-2xl overflow-hidden" style={{ height: "65vw" }}>
-                            <Image
-                                src={project.thumb}
-                                alt={project.name}
-                                fill
-                                sizes="100vw"
-                                className="object-cover"
-                                fetchPriority={i === 0 ? "high" : undefined}
-                            />
-                        </div>
+                {projectsByDate.map((project, i) => {
+                    const href = projectHref(project);
+                    const external = href !== undefined && isExternal(href);
+                    const ctaClass =
+                        "mt-5 self-start inline-flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground active:scale-95 transition-all text-foreground py-1 px-4 rounded-full";
+                    const ctaStyle = { background: "color-mix(in srgb, var(--foreground-color) 8%, transparent)" };
+                    return (
+                        <article key={project.slug} className="flex flex-col pb-[16vw]">
+                            {/* Image */}
+                            <div className="relative w-full rounded-2xl overflow-hidden" style={{ height: "65vw" }}>
+                                <Image
+                                    src={project.thumb}
+                                    alt={project.name}
+                                    fill
+                                    sizes="100vw"
+                                    className="object-cover"
+                                    fetchPriority={i === 0 ? "high" : undefined}
+                                />
+                            </div>
 
-                        {/* Name */}
-                        <h2 className="font-inter text-[21px] mt-[5vw] mb-2 text-foreground">{project.name}</h2>
+                            {/* Name */}
+                            <h2 className="font-inter text-[21px] mt-[5vw] mb-2 text-foreground">{project.name}</h2>
 
-                        {/* Description */}
-                        <p className="font-inter text-[17px] text-foreground opacity-60">{project.description}</p>
+                            {/* Description */}
+                            <p className="font-inter text-[17px] text-foreground opacity-60">{project.description}</p>
 
-                        {/* Year */}
-                        <div className="mt-5">
-                            <p className="font-inter text-[17px] text-foreground opacity-60 mb-1">Year</p>
-                            <p className="font-inter text-[17px] text-foreground">{project.year}</p>
-                        </div>
+                            {/* Year */}
+                            <div className="mt-5">
+                                <p className="font-inter text-[17px] text-foreground opacity-60 mb-1">Year</p>
+                                <p className="font-inter text-[17px] text-foreground">{project.year}</p>
+                            </div>
 
-                        {projectHref(project) && (
-                            <a
-                                href={projectHref(project)}
-                                {...(isExternal(projectHref(project) ?? "") && {
-                                    target: "_blank",
-                                    rel: "noopener noreferrer",
-                                })}
-                                className="mt-5 self-start inline-flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground active:scale-95 transition-all text-foreground py-1 px-4 rounded-full"
-                                style={{ background: "color-mix(in srgb, var(--foreground-color) 8%, transparent)" }}
-                            >
-                                View project
-                            </a>
-                        )}
-                    </article>
-                ))}
+                            {href &&
+                                (external ? (
+                                    <a
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={ctaClass}
+                                        style={ctaStyle}
+                                    >
+                                        View project
+                                    </a>
+                                ) : (
+                                    <Link href={href} className={ctaClass} style={ctaStyle}>
+                                        View project
+                                    </Link>
+                                ))}
+                        </article>
+                    );
+                })}
             </Container>
         </div>
     );
