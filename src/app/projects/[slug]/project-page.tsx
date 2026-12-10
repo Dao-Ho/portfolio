@@ -34,15 +34,30 @@ export default function ProjectPage({ slug }: { slug: string }) {
     const project = projects.find((p) => p.slug === slug);
     const still = useReducedMotion() ?? false;
 
-    // Wheel scrolling glides to where it's headed instead of stepping, the same feel as the projects strip.
+    // Stepped mouse-wheel scrolling glides instead of jumping, while trackpad inertia and direct scrolling stay native.
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
         let target = window.scrollY;
+        let lastSetY = window.scrollY;
         let raf = 0;
+        let trackpadUntil = 0;
         // "instant" overrides the page's CSS smooth scrolling, which would otherwise animate every frame's step.
-        const to = (top: number) => window.scrollTo({ top, behavior: "instant" });
+        const to = (top: number) => {
+            window.scrollTo({ top, behavior: "instant" });
+            lastSetY = window.scrollY;
+        };
+        const stop = () => {
+            cancelAnimationFrame(raf);
+            raf = 0;
+        };
 
         const glide = () => {
+            // If the scrollbar, keyboard, or browser moved the page, let go instead of pulling it back.
+            if (Math.abs(window.scrollY - lastSetY) > 2) {
+                stop();
+                return;
+            }
             const gap = target - window.scrollY;
             if (Math.abs(gap) < 1) {
                 to(target);
@@ -57,17 +72,38 @@ export default function ProjectPage({ slug }: { slug: string }) {
         const onWheel = (e: WheelEvent) => {
             // Pinch-zoom and sideways swipes (the gallery row on small screens) stay with the browser.
             if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+            // Trackpads emit fine-grained pixel deltas and already carry native OS inertia; don't double-ease them.
+            const looksLikeTrackpad =
+                e.deltaMode === 0 && (e.deltaX !== 0 || !Number.isInteger(e.deltaY) || Math.abs(e.deltaY) < 50);
+            if (looksLikeTrackpad || e.timeStamp < trackpadUntil) {
+                trackpadUntil = e.timeStamp + 300;
+                stop();
+                return;
+            }
             e.preventDefault();
             const max = document.documentElement.scrollHeight - window.innerHeight;
-            if (!raf) target = window.scrollY;
+            if (!raf) {
+                target = window.scrollY;
+                lastSetY = window.scrollY;
+            }
             target = Math.max(0, Math.min(max, target + (e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY)));
             if (!raf) raf = requestAnimationFrame(glide);
         };
 
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (SCROLL_KEYS.has(e.key)) stop();
+        };
+
         window.addEventListener("wheel", onWheel, { passive: false });
+        window.addEventListener("touchstart", stop, { passive: true });
+        window.addEventListener("pointerdown", stop, { passive: true });
+        window.addEventListener("keydown", onKeyDown);
         return () => {
-            cancelAnimationFrame(raf);
+            stop();
             window.removeEventListener("wheel", onWheel);
+            window.removeEventListener("touchstart", stop);
+            window.removeEventListener("pointerdown", stop);
+            window.removeEventListener("keydown", onKeyDown);
         };
     }, []);
 
