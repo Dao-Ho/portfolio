@@ -136,7 +136,9 @@ const Cited = ({ source, children }: { source: string; children: React.ReactNode
                         transition={{ duration: 0.12, ease: "easeOut" }}
                         onClick={members ? undefined : activate}
                         data-koi-ignore
-                        className="absolute bottom-full left-0 z-50 mb-[10px] flex origin-bottom-left flex-col overflow-hidden rounded-[8px] cursor-pointer font-geistMono text-foreground"
+                        className={`absolute bottom-full left-0 z-50 mb-[10px] flex origin-bottom-left flex-col overflow-hidden rounded-[8px] font-geistMono text-foreground ${
+                            members ? "cursor-default" : "group/card cursor-pointer"
+                        }`}
                         style={{
                             width: CARD_W,
                             // Linear-style elevated surface: a solid step up from the page, a hairline border,
@@ -160,7 +162,7 @@ const Cited = ({ source, children }: { source: string; children: React.ReactNode
                                             e.stopPropagation();
                                             go(m);
                                         }}
-                                        className="flex flex-col gap-[6px] rounded-[6px] px-[8px] py-[8px] transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--foreground-color)_6%,transparent)]"
+                                        className="flex cursor-pointer flex-col gap-[6px] rounded-[6px] px-[8px] py-[8px] transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--foreground-color)_6%,transparent)]"
                                     >
                                         <span className="flex items-center gap-[8px] text-[12px] leading-none">
                                             <Mark icon={m.icon} name={m.name} size={MARK_PX} scale={m.iconScale} />
@@ -174,28 +176,38 @@ const Cited = ({ source, children }: { source: string; children: React.ReactNode
                                 ))}
                             </span>
                         ) : (
-                            <span className="flex flex-col gap-[6px] px-[14px] pb-[12px] pt-[12px]">
-                                {/* source, with the date as right-aligned metadata */}
-                                <span className="flex items-center gap-[8px] text-[12px] leading-none">
-                                    <Mark icon={src.icon} name={src.name} size={MARK_PX} scale={src.iconScale} />
-                                    <span className="truncate opacity-60">{src.name}</span>
-                                    <span className="ml-auto shrink-0 pl-2 tabular-nums opacity-40">{src.dates}</span>
-                                </span>
+                            <span className="p-[6px]">
+                                <span className="flex flex-col gap-[6px] rounded-[6px] px-[8px] py-[6px] transition-colors duration-100 group-hover/card:bg-[color-mix(in_srgb,var(--foreground-color)_6%,transparent)]">
+                                    {/* source, with the date as right-aligned metadata */}
+                                    <span className="flex items-center gap-[8px] text-[12px] leading-none">
+                                        <Mark icon={src.icon} name={src.name} size={MARK_PX} scale={src.iconScale} />
+                                        <span className="truncate opacity-60">{src.name}</span>
+                                        <span className="ml-auto shrink-0 pl-2 tabular-nums opacity-40">
+                                            {src.dates}
+                                        </span>
+                                    </span>
 
-                                <span className="mt-[4px] text-[13px] leading-[18px]">{src.role}</span>
+                                    <span className="mt-[4px] text-[13px] leading-[18px]">{src.role}</span>
 
-                                <span
-                                    className="text-[12px] leading-[18px] overflow-hidden opacity-60"
-                                    style={{ display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" }}
-                                >
-                                    {src.summary}
+                                    <span
+                                        className="text-[12px] leading-[18px] overflow-hidden opacity-60"
+                                        style={{
+                                            display: "-webkit-box",
+                                            WebkitLineClamp: 3,
+                                            WebkitBoxOrient: "vertical",
+                                        }}
+                                    >
+                                        {src.summary}
+                                    </span>
                                 </span>
                             </span>
                         )}
 
                         {/* what a click does, set apart like a command hint */}
                         <span
-                            className="flex items-center justify-between px-[14px] py-[8px] text-[11px] leading-none opacity-40"
+                            className={`flex items-center justify-between px-[14px] py-[8px] text-[11px] leading-none opacity-40 ${
+                                members ? "" : "transition-opacity duration-100 group-hover/card:opacity-70"
+                            }`}
                             style={{
                                 borderTop: `1px solid color-mix(in srgb, var(--foreground-color) ${isLight ? 8 : 7}%, transparent)`,
                             }}
