@@ -334,7 +334,7 @@ function Story({ blocks, still }: { blocks: StoryBlock[]; still: boolean }) {
                             alt={block.alt}
                             width={block.width}
                             height={block.height}
-                            sizes="(min-width: 1024px) 40rem, 100vw"
+                            sizes="(min-width: 1024px) 56rem, 100vw"
                             quality={IMAGE_QUALITY}
                             className="my-6 h-auto w-full rounded-[6px] border border-[color-mix(in_srgb,var(--foreground-color)_10%,transparent)]"
                         />
